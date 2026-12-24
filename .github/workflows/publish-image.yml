@@ -35,7 +35,7 @@ jobs:
 
       - name: Prepare publication metadata and check package visibility
         id: metadata
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             if (context.ref !== 'refs/heads/main') {
@@ -95,7 +95,7 @@ jobs:
         with:
           version: 10.33.0
 
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: 24
 
@@ -171,7 +171,7 @@ jobs:
           test "$pulled_revision" = "$SOURCE_SHA"
 
       - name: Record the publication
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           IMAGE_TAG: ${{ steps.metadata.outputs.tag }}
           PUBLISHED_DIGEST: ${{ steps.build.outputs.digest }}
